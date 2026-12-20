@@ -1,0 +1,126 @@
+---
+import { marked } from 'marked';
+import { cv, type Locale, type Period } from '../resume';
+import portrait from '../portrait.webp';
+import '../style.css';
+
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: 'ru' } }];
+}
+
+const lang: Locale = Astro.params.lang === 'ru' ? 'ru' : 'en';
+const labels = {
+  en: { about: 'About', work: 'Experience', projects: 'Projects', education: 'Education', courses: 'Certificates and Courses', certificate: 'Certificate', part: 'Part', print: 'Print / PDF', language: 'Language' },
+  ru: { about: 'Обо мне', work: 'Опыт', projects: 'Проекты', education: 'Образование', courses: 'Сертификаты и курсы', certificate: 'Сертификат', part: 'Часть', print: 'Печать / PDF', language: 'Язык' },
+}[lang];
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const paths = { en: base, ru: `${base}ru/` };
+const locales = ['en', 'ru'] as const;
+const title = `${cv.name[lang]} — ${cv.role}`;
+const month = new Intl.DateTimeFormat(lang, { month: 'short', timeZone: 'UTC' });
+function formatPeriod(period: [string] | Period) {
+  return period.map(date => date.length === 4 ? date :
+    `${month.format(new Date(date + '-01')).replace(/\.$/, '')} ${date.slice(0, 4)}`
+  ).join(' — ');
+}
+// Only render trusted Markdown from the local resume module.
+const inline = (text: Record<Locale, string>) => marked.parseInline(text[lang], { async: false });
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={`${title}. ${cv.location[lang]}. ${cv.skills.join(', ')}.`} />
+    <link rel="canonical" href={new URL(paths[lang], Astro.site)} />
+    {locales.map(code => <link rel="alternate" hreflang={code} href={new URL(paths[code], Astro.site)} />)}
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="row">
+          <span class="location"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>{cv.location[lang]}</span>
+          <nav aria-label={labels.language}>
+            {locales.map(code => <a href={paths[code]} lang={code} hreflang={code} aria-current={lang === code ? 'page' : undefined}>{code.toUpperCase()}</a>)}
+          </nav>
+          <button type="button" onclick="window.print()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>{labels.print}</button>
+        </div>
+        <div class="profile">
+          <div>
+            <h1>{cv.name[lang]}</h1>
+            <p class="subtitle">{cv.role}</p>
+          </div>
+          <img src={portrait.src} alt="" width="202" height="202" />
+        </div>
+        <address>
+          <a href={`mailto:${cv.email}`}>{cv.email}</a>
+          {Object.entries(cv.links).map(([label, url]) => <a href={url}>{label}</a>)}
+        </address>
+      </header>
+      <section>
+        <h2>{labels.about}</h2>
+        <div>
+          {cv.about.map(text => <p set:html={inline(text)} />)}
+          <ul class="tags">{cv.skills.map(skill => <li>{skill}</li>)}</ul>
+        </div>
+      </section>
+      <section>
+        <h2>{labels.work}</h2>
+        <div>{cv.work.map(job => {
+          const company = typeof job.company === 'string' ? job.company : job.company[lang];
+          return <article>
+            <div class="row">
+              <h3>{job.url ? <a href={job.url}>{company}</a> : company}</h3>
+              <span>{formatPeriod(job.period)}</span>
+            </div>
+            {job.description && <p set:html={inline(job.description)} />}
+            {job.roles.map(role => (
+              <div class:list={['role', { timeline: job.roles.length > 1 }]}>
+                <div class="role-heading">
+                  <h4>{role.title[lang]}</h4>
+                  {role.period && <span>{formatPeriod(role.period)}</span>}
+                </div>
+                <ul class="highlights">{role.highlights.map(text => <li set:html={inline(text)} />)}</ul>
+                <ul class="tags">
+                  {role.skills.map(skill => <li>{typeof skill === 'string' ? skill : skill[lang]}</li>)}
+                </ul>
+              </div>
+            ))}
+          </article>;
+        })}</div>
+      </section>
+      <section>
+        <h2>{labels.projects}</h2>
+        <div>{cv.projects.map(project => (
+          <article>
+            <h3><a href={project.url}>{project.name}</a></h3>
+            <p set:html={inline(project.description)} />
+            <span>{project.stack}</span>
+          </article>
+        ))}</div>
+      </section>
+      <section>
+        <h2>{labels.education}</h2>
+        <div><h4>{cv.education.school[lang]}</h4><p>{cv.education.degree[lang]}, {cv.education.year}</p></div>
+      </section>
+      <section>
+        <h2>{labels.courses}</h2>
+        <div>{cv.courses.map(course => (
+          <article>
+            <div class="row">
+              <h4>{typeof course.title === 'string' ? course.title : course.title[lang]}</h4>
+              <span>{formatPeriod(course.period)}</span>
+            </div>
+            <p>
+              {course.provider[lang]}
+              {course.certificates.map((url, i) => (
+                <Fragment> · <a href={url}>{course.certificates.length === 1 ? labels.certificate : `${labels.part} ${i + 1}`}</a></Fragment>
+              ))}
+            </p>
+          </article>
+        ))}</div>
+      </section>
+    </main>
+  </body>
+</html>

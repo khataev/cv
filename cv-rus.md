@@ -1,7 +1,7 @@
 # Андрей Хатаев
 ## Senior Full-stack Engineer — Ruby on Rails, React, TypeScript
 
-9+ лет в Ruby, 20 лет в разработке. Платформа для клинических исследований, финтех, ипотечные пайплайны. Есть опыт управления небольшой командой из 4 инженеров. С интересом рассмотрю проекты использующие Python, Go, TypeScript как в дополнение к Ruby, так и в качестве основного языка. 
+9+ лет в веб разработке на Ruby on Rails, 20 лет в IT. Стартапы в области финтеха, клинических испытаний, налогообложения и банковской сферы. Есть опыт управления небольшой командой из 4 инженеров. С интересом рассмотрю проекты использующие Python, Go, TypeScript как в дополнение к Ruby, так и в качестве основного языка. 
 
 **Email:** khataev@gmail.com<br>
 **LinkedIn:** [linkedin.com/in/andrey-khataev](https://www.linkedin.com/in/andrey-khataev/)<br>
@@ -14,7 +14,7 @@
 
 ## НАВЫКИ
 
-- **Языки программирования:** Ruby, JavaScript, TypeScript, SQL, PL/SQL
+- **Языки программирования:** Ruby, JavaScript, TypeScript, SQL, PL/SQL, Python, Go
 - **Фреймворки и библиотеки:** Ruby on Rails, Roda/Sequel, Trailblazer, dry-rb, RSpec, React, React Native, Vue/Nuxt, Node.js
 - **Базы данных:** PostgreSQL, MySQL, Oracle, Redis
 - **Очереди и фоновые задачи:** Sidekiq (Redis), Sneakers/Kicks (RabbitMQ), Shoryuken (AWS SQS)
@@ -28,13 +28,12 @@
 
 ### **Перерыв в работе** *Май 2026 - настоящее время*
 
-После пяти с половиной лет работы на предыдущем проекте взял перерыв с отдыхом в летние месяцы; параллельно развиваю собственные проекты и практику агентной разработки:
+После окончания пятилетнего контракта взял перерыв для отдыха летом; параллельно развивал собственные проекты и практику агентной разработки:
 
 - Применял SDD с OpenSpec в [Eazy NDFL](https://eazy-ndfl.com/) (Ruby on Rails / React) и [HMBee Bot](https://github.com/khataev/hmbee-bot) (TypeScript / Node.js)
 - Настроил MVP полного цикла агентной разработки с Archon: карточка в Planka → исследование (Explore) → proposal/design/tasks → коммит и черновой PR → реализация (Apply) → независимая проверка (Verify) → архивация → обновление PR и карточки. Подробнее тут - [https://khataev.github.io/archon-pipeline-showcase/](https://khataev.github.io/archon-pipeline-showcase/).
 
 - В учебных целях [воспроизвел](https://github.com/khataev/analyze-youtube-comments) backend сервиса по анализу комментариев на youtube на разных языках и стеках (Python + FastAPI, Go + net/http, TypeScript + Nest.JS).
-
 
 ### **Senior Full-stack разработчик, тимлид — [Clario](https://clario.com/), TAP Mobile** *Октябрь 2024 - Апрель 2026 | Удалённо*
 

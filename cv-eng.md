@@ -28,7 +28,11 @@
 
 *Node.js, Typescript, React, Ruby on Rails*
 
-A deliberate break over the summer, after five and a half years of continuous work on the same platform; alongside it, personal projects and learning AI-first development with the OpenSpec methodology.
+A deliberate break over the summer, after five and a half years of continuous work on the same platform; alongside it, personal projects and learning AI-first development with the SDD methodology:
+
+- Used SDD (OpenSpec) in my projects [Eazy NDFL](https://eazy-ndfl.com/) (Ruby on Rails / React) и [HMBee Bot](https://github.com/khataev/hmbee-bot) (TypeScript / Node.js).
+- Experimented with building agentic pipeline based on SDD practices using Archon. See https://khataev.github.io/archon-pipeline-showcase for details.
+- Learning by doing: replicated youtube comments analysis service in different stacks (Python + FastAPI, Go, Typescript + NestJS). https://github.com/khataev/analyze-youtube-comments
 
 ### **Senior Full-stack Developer, Team Lead — [Clario](https://clario.com/), TAP Mobile** *Oct 2024 - Apr 2026 | Remote*
 
