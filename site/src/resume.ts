@@ -164,22 +164,8 @@ export const cv: Resume = {
       }],
     },
     {
-      company: 'Progress Soft',
-      period: ['2017-05', '2017-12'],
-      roles: [{
-        title: rubyDeveloper,
-        skills: ['Ruby on Rails', 'PostgreSQL'],
-        highlights: [
-          {
-            ru: 'Стабилизировал бэкенд сервиса выдачи ипотеки после смены команды на стадии выхода в прод',
-            en: 'Stabilized the backend of a mortgage origination service after a team change during the production rollout',
-          }
-        ],
-      }],
-    },
-    {
-      company: { ru: 'Сила Знания', en: 'Power of Knowledge' },
-      period: ['2016-11', '2017-05'],
+      company: { ru: 'Сила Знания / Progress Soft', en: 'Power of Knowledge / Progress Soft' },
+      period: ['2016-11', '2017-12'],
       roles: [{
         title: rubyDeveloper,
         skills: ['Ruby on Rails', 'Sidekiq', 'PostgreSQL', 'Drone CI'],
@@ -192,27 +178,31 @@ export const cv: Resume = {
             ru: 'Внедрил практику написания тестов и CI/CD на базе Drone.io',
             en: 'Introduced testing practices and CI/CD using Drone.io',
           },
-
+          {
+            ru: 'Стабилизировал бэкенд сервиса выдачи ипотеки после смены команды на стадии выхода в прод',
+            en: 'Stabilized the backend of a mortgage origination service after a team change during the production rollout',
+          }
         ],
       }],
     },
     {
-      company: { ru: 'PSIT, Банк Электроника и Пенсионный фонд', en: 'PSIT, Bank Elektronika and Pension Fund' },
+      company: { ru: 'ПСиТ, Банк Электроника и Пенсионный фонд', en: 'PSIT, Bank Elektronika and Pension Fund' },
       period: ['2004', '2016'],
       roles: [{
         title: { ru: 'Разработчик банковского ПО', en: 'Banking Software Developer' },
         skills: ['C#', 'WPF', 'XAML', 'Oracle', 'SQL', 'PL/SQL', 'CruiseControl.NET'],
         highlights: [
+          { ru: 'Разрабатывал отчеты отчеты на базе SQL и Crystal Reports', en: 'Developed reports using SQL and Crystal reports'},
+          {
+            ru: 'Создавал хранимые процедуры для массовой обработки и выгрузки данных: автоматическая проверка клиентской базы по спискам нежелательных клиентов и экстремистов, выгрузки в ФНС',
+            en: 'Developed stored procedures for bulk data processing and exports, including automated screening against lists of extremists and data exports to the Federal Tax Service',
+          },
+          { ru: 'Разрабатывал десктопное приложение на C# и WPF', en: 'Developed a desktop application using C# and WPF' },
+          { ru: 'Настроил и поддерживал CI (CruiseControl.NET)', en: 'Set up and maintained CI (CruiseControl.NET)' },
           {
             ru: 'Начинал с IT-поддержки в отделении Пенсионного фонда во время учёбы в университете',
             en: 'Started my career in IT support at the Astrakhan Pension Fund office while studying at university',
           },
-          {
-            ru: 'Разрабатывал SQL-отчётность и хранимые процедуры Oracle (PL/SQL) для массовой обработки и выгрузки данных: автоматическая проверка клиентской базы по спискам нежелательных клиентов и экстремистов, выгрузки в ФНС',
-            en: 'Developed SQL reports and Oracle PL/SQL stored procedures for bulk data processing and exports, including automated screening against lists of flagged clients and extremists and data exports to the Federal Tax Service',
-          },
-          { ru: 'Разрабатывал десктопное приложение на C# и WPF', en: 'Developed a desktop application in C# using WPF' },
-          { ru: 'Настроил и поддерживал CI (CruiseControl.NET)', en: 'Set up and maintained CI (CruiseControl.NET)' },
         ],
       }],
     },
