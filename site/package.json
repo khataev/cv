@@ -4,14 +4,18 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "lint:css": "stylelint \"src/**/*.css\"",
+    "lint:css:fix": "npm run lint:css -- --fix",
     "build": "tsc --noEmit --strict --skipLibCheck src/resume.ts && astro build",
     "preview": "astro preview"
   },
   "dependencies": {
     "astro": "7.5.2",
-    "marked": "^18.4.2"
+    "marked": "18.4.2"
   },
   "devDependencies": {
-    "typescript": "^7.1.2"
+    "@stylistic/stylelint-plugin": "6.1.0",
+    "stylelint": "18.2.0",
+    "typescript": "7.1.2"
   }
 }
