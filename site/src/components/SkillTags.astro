@@ -11,6 +11,12 @@ const { skills, lang } = Astro.props;
 <ul class="tags">
   {skills.map(skill => {
     const src = logoSrc(typeof skill === 'string' ? skill : skill.ru);
-    return <li>{src && <img src={src} alt="" />}{typeof skill === 'string' ? skill : skill[lang]}</li>;
+    const label = typeof skill === 'string' ? skill : skill[lang];
+    return (
+      <li class="skill">
+        <img class="skill-icon" src={src} alt={label} />
+        <span class="skill-text" aria-hidden="true">{label}</span>
+      </li>
+    );
   })}
 </ul>

@@ -1,3 +1,7 @@
+import { readdirSync } from 'node:fs';
+
+const files = new Set(readdirSync('public/tech'));
+
 // Iconify collections; the remaining marks come from the projects themselves.
 export const logos: Record<string, string> = {
   'Ruby on Rails': 'rubyonrails', TypeScript: 'typescript-icon', React: 'react',
@@ -11,6 +15,8 @@ export const logos: Record<string, string> = {
 
 export function logoSrc(name: string) {
   const file = logos[name];
-  if (!file) return undefined;
-  return `${import.meta.env.BASE_URL}tech/${file}${file.endsWith('.png') ? '' : '.svg'}`;
+  if (!file) throw new Error(`Не задан логотип для навыка «${name}»`);
+  const filename = file.endsWith('.png') ? file : `${file}.svg`;
+  if (!files.has(filename)) throw new Error(`Не найден логотип для «${name}»: public/tech/${filename}`);
+  return `${import.meta.env.BASE_URL}tech/${filename}`;
 }

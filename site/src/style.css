@@ -71,6 +71,7 @@ li + li { margin-top: .35rem; }
 
 /* Бейджи навыков в «Обо мне» и под достижениями в «Опыте». */
 .tags { list-style: none; padding: 0; margin-top: 1.25rem; }
+.skill-text { font: inherit; color: inherit; }
 .tags li { margin: 0; font-size: .82rem; padding: .15rem .5rem; background: #f0f4fb; color: #354765; border-radius: .35rem; }
 
 /* Разделитель между компаниями, проектами или курсами внутри раздела. */
@@ -101,13 +102,20 @@ p + .timeline { margin-top: 1.3rem; }
 
   /* Логотип слева от названия технологии. */
   .tags { margin-top: .65rem; gap: .3rem; }
-  .tags li:has(img) { display: flex; align-items: center; gap: .35rem; padding: .25rem .5rem; }
+  .tags li { display: flex; align-items: center; gap: .35rem; padding: .25rem .5rem; }
   .tags img { width: 1rem; height: 1rem; object-fit: contain; }
 
   /* Интервалы между записями раздела и должностями внутри компании. */
   article + article { padding-top: .85rem; margin-top: .85rem; }
   .timeline { padding-bottom: .8rem; }
   p + .timeline { margin-top: .75rem; }
+}
+
+/* На узких экранах оставляем только логотипы. Скринридеры читают названия из alt. */
+@media screen and (max-width: 40rem) {
+  .tags .skill { padding: .4rem; }
+  .tags .skill-icon { width: 1.25rem; height: 1.25rem; }
+  .skill-text { display: none; }
 }
 
 /* Печать и PDF: одноколоночная вёрстка без элементов управления. */
