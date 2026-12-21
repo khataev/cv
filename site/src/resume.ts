@@ -49,7 +49,7 @@ export const cv: Resume = {
   },
   about: [
     {
-      ru: 'Больше девяти лет разрабатываю веб-приложения на **Ruby on Rails** и **React**. Работал над банковскими продуктами и платформой клинических исследований. В Clario руководил командой из четырёх инженеров.',
+      ru: 'Более девяти лет разрабатываю веб-приложения на **Ruby** и **React**. Работал над банковскими продуктами и платформой клинических исследований. В Clario руководил командой из четырёх инженеров.',
       en: 'I’ve spent over nine years building web applications with **Ruby on Rails** and **React**. I’ve worked on banking products and a clinical trial platform. At Clario, I led a team of four engineers.',
     },
     {
@@ -226,15 +226,6 @@ export const cv: Resume = {
         en: 'A command-line tool that imports bank transactions into Honey Money, a personal budgeting app.',
       },
       stack: 'TypeScript, Node.js, Vitest',
-    },
-    {
-      name: 'Archon Pipeline',
-      url: 'https://khataev.github.io/archon-pipeline-showcase/',
-      description: {
-        ru: 'Демонстрация цикла агентной разработки от карточки в трекере до реализации и независимой проверки изменений в pull request.',
-        en: 'A demo of AI coding agents taking a task from an issue tracker through implementation and independent pull request review.',
-      },
-      stack: 'Archon, OpenSpec, Planka',
     },
     {
       name: 'Yandex Speedtest',

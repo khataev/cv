@@ -1,0 +1,16 @@
+---
+import type { Locale } from '../resume';
+import { logoSrc } from '../logos';
+
+interface Props {
+  skills: (string | Record<Locale, string>)[];
+  lang: Locale;
+}
+const { skills, lang } = Astro.props;
+---
+<ul class="tags">
+  {skills.map(skill => {
+    const src = logoSrc(typeof skill === 'string' ? skill : skill.ru);
+    return <li>{src && <img src={src} alt="" />}{typeof skill === 'string' ? skill : skill[lang]}</li>;
+  })}
+</ul>

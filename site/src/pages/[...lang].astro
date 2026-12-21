@@ -1,6 +1,7 @@
 ---
 import { marked } from 'marked';
 import { cv, type Locale, type Period } from '../resume';
+import SkillTags from '../components/SkillTags.astro';
 import portrait from '../portrait.webp';
 import '../style.css';
 
@@ -62,7 +63,7 @@ const inline = (text: Record<Locale, string>) => marked.parseInline(text[lang], 
         <h2>{labels.about}</h2>
         <div>
           {cv.about.map(text => <p set:html={inline(text)} />)}
-          <ul class="tags">{cv.skills.map(skill => <li>{skill}</li>)}</ul>
+          <SkillTags skills={cv.skills} lang={lang} />
         </div>
       </section>
       <section>
@@ -82,9 +83,7 @@ const inline = (text: Record<Locale, string>) => marked.parseInline(text[lang], 
                   {role.period && <span>{formatPeriod(role.period)}</span>}
                 </div>
                 <ul class="highlights">{role.highlights.map(text => <li set:html={inline(text)} />)}</ul>
-                <ul class="tags">
-                  {role.skills.map(skill => <li>{typeof skill === 'string' ? skill : skill[lang]}</li>)}
-                </ul>
+                <SkillTags skills={role.skills} lang={lang} />
               </div>
             ))}
           </article>;
@@ -102,7 +101,13 @@ const inline = (text: Record<Locale, string>) => marked.parseInline(text[lang], 
       </section>
       <section>
         <h2>{labels.education}</h2>
-        <div><h4>{cv.education.school[lang]}</h4><p>{cv.education.degree[lang]}, {cv.education.year}</p></div>
+        <div>
+          <div class="row">
+            <h4>{cv.education.school[lang]}</h4>
+            <span>{cv.education.year}</span>
+          </div>
+          <p>{cv.education.degree[lang]}</p>
+        </div>
       </section>
       <section>
         <h2>{labels.courses}</h2>
