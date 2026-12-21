@@ -49,7 +49,7 @@ export const cv: Resume = {
   },
   about: [
     {
-      ru: 'Более девяти лет разрабатываю веб-приложения на **Ruby** и **React**. Работал над банковскими продуктами и платформой клинических исследований. В Clario руководил командой из четырёх инженеров.',
+      ru: 'Более девяти лет разрабатываю веб-приложения на **Ruby on Rails** и **React**. Работал над банковскими продуктами и платформой клинических исследований. В Clario руководил командой из четырёх инженеров.',
       en: 'I’ve spent over nine years building web applications with **Ruby on Rails** and **React**. I’ve worked on banking products and a clinical trial platform. At Clario, I led a team of four engineers.',
     },
     {
@@ -57,7 +57,7 @@ export const cv: Resume = {
       en: 'Since May 2026, I’ve been working on my own projects and experimenting with AI coding agents. Alongside Ruby, I’m open to projects in TypeScript, Python and Go.',
     },
   ],
-  skills: ['Ruby on Rails', 'TypeScript', 'React', 'React Native', 'PostgreSQL', 'MySQL', 'Sidekiq', 'RabbitMQ', 'Docker', 'AWS', 'GitLab CI/CD', 'Python'],
+  skills: ['Ruby on Rails', 'TypeScript', 'React', 'PostgreSQL', 'MySQL', 'Sidekiq', 'RabbitMQ', 'Docker', 'AWS', 'GitLab CI/CD', 'Python'],
   work: [
     {
       company: '4Create',
@@ -71,7 +71,7 @@ export const cv: Resume = {
         {
           title: { ru: 'Старший фулстек-разработчик / Тимлид · TAP Mobile', en: 'Senior Full-stack Engineer / Team Lead · TAP Mobile' },
           period: ['2024-10', '2026-04'],
-          skills: ['React Native', 'TypeScript', 'Ruby on Rails', 'Sidekiq', 'Docker', 'GitLab CI/CD'],
+          skills: ['React Native', 'TypeScript', 'Ruby on Rails', 'GitLab CI/CD', 'AWS'],
           highlights: [
             {
               ru: 'Вместе с Engineering manager собрал команду для создания мобильного приложения на React Native (4 инженера)',
