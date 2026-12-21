@@ -40,7 +40,6 @@ const inline = (text: Record<Locale, string>) => marked.parseInline(text[lang], 
     <main>
       <header>
         <div class="row">
-          <span class="location"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>{cv.location[lang]}</span>
           <nav aria-label={labels.language}>
             {locales.map(code => <a href={paths[code]} lang={code} hreflang={code} aria-current={lang === code ? 'page' : undefined}>{code.toUpperCase()}</a>)}
           </nav>
@@ -50,12 +49,13 @@ const inline = (text: Record<Locale, string>) => marked.parseInline(text[lang], 
           <div>
             <h1>{cv.name[lang]}</h1>
             <p class="subtitle">{cv.role}</p>
+            <span class="location"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>{cv.location[lang]}</span>
           </div>
           <img src={portrait.src} alt="" width="202" height="202" />
         </div>
         <address>
           <a href={`mailto:${cv.email}`}>{cv.email}</a>
-          {Object.entries(cv.links).map(([label, url]) => <a href={url}>{label}</a>)}
+          {Object.entries(cv.links).map(([label, url]) => <a href={url}><span>{label}</span></a>)}
         </address>
       </header>
       <section>
@@ -92,7 +92,7 @@ const inline = (text: Record<Locale, string>) => marked.parseInline(text[lang], 
       </section>
       <section>
         <h2>{labels.projects}</h2>
-        <div>{cv.projects.map(project => (
+        <div class="projects">{cv.projects.map(project => (
           <article>
             <h3><a href={project.url}>{project.name}</a></h3>
             <p set:html={inline(project.description)} />

@@ -39,7 +39,7 @@ const rubyDeveloper = { ru: 'Ruby-разработчик', en: 'Ruby Developer' 
 // About paragraphs, descriptions and highlights support inline Markdown.
 export const cv: Resume = {
   name: { ru: 'Андрей Хатаев', en: 'Andrey Khataev' },
-  role: 'Senior Full-stack Engineer',
+  role: 'Full-stack Engineer',
   location: { ru: 'Москва, Россия', en: 'Moscow, Russia' },
   email: 'khataev@gmail.com',
   links: {
@@ -57,15 +57,15 @@ export const cv: Resume = {
       en: 'Since May 2026, I’ve been working on my own projects and experimenting with AI coding agents. Alongside Ruby, I’m open to projects in TypeScript, Python and Go.',
     },
   ],
-  skills: ['Ruby on Rails', 'TypeScript', 'React', 'React Native', 'PostgreSQL', 'MySQL', 'Sidekiq', 'RabbitMQ', 'Docker', 'AWS', 'GitLab CI/CD'],
+  skills: ['Ruby on Rails', 'TypeScript', 'React', 'React Native', 'PostgreSQL', 'MySQL', 'Sidekiq', 'RabbitMQ', 'Docker', 'AWS', 'GitLab CI/CD', 'Python'],
   work: [
     {
-      company: 'Clario',
-      url: 'https://clario.com/',
+      company: '4Create',
+      url: 'https://4createsoft.com/',
       period: ['2020-10', '2026-04'],
       description: {
-        ru: 'Trial Application Platform (TAP) - платформа для клинических исследований, обслуживающая десятки тысяч пользователей и сотни исследований.',
-        en: 'Trial Application Platform (TAP) supports tens of thousands of users across hundreds of clinical trials.',
+        ru: 'Trial Application Platform (TAP) - платформа для клинических исследований, обслуживающая десятки тысяч пользователей и сотни исследований. Проект для компании [Clario](https://clario.com/)',
+        en: 'Trial Application Platform (TAP) supports tens of thousands of users across hundreds of clinical trials. Project for [Clario](https://clario.com/)',
       },
       roles: [
         {
@@ -166,6 +166,7 @@ export const cv: Resume = {
     {
       company: { ru: 'Сила Знания / Progress Soft', en: 'Power of Knowledge / Progress Soft' },
       period: ['2016-11', '2017-12'],
+      description: { ru: 'Проект "Электронная очередь"', en: 'Project "Electronic queue"' },
       roles: [{
         title: rubyDeveloper,
         skills: ['Ruby on Rails', 'Sidekiq', 'PostgreSQL', 'Drone CI'],
@@ -186,7 +187,7 @@ export const cv: Resume = {
       }],
     },
     {
-      company: { ru: 'ПСиТ, Банк Электроника и Пенсионный фонд', en: 'PSIT, Bank Elektronika and Pension Fund' },
+      company: { ru: 'Программные Системы и Технологии', en: 'Programm Systems & Technologies' },
       period: ['2004', '2016'],
       roles: [{
         title: { ru: 'Разработчик банковского ПО', en: 'Banking Software Developer' },
@@ -235,6 +236,15 @@ export const cv: Resume = {
       },
       stack: 'Archon, OpenSpec, Planka',
     },
+    {
+      name: 'Yandex Speedtest',
+      url: 'https://github.com/khataev/yandex-speedtest-python',
+      description: {
+        ru: 'Консольная утилита для измерения скорости интернета на базе API Интернетометра от Яндекса',
+        en: 'Cli utility for measuring internet connection speed on top of API of Yandex Internetometer'
+      },
+      stack: 'Python'
+    }
   ],
   courses: [
     {
