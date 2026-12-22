@@ -50,9 +50,12 @@
 
 /* Параллакс: запас снизу равен сдвигу слоя за всю прокрутку страницы. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
+  @supports (animation-timeline: scroll(root block)) {
     .logo-pattern {
-      animation: logo-drift linear both;
+      /* Не используем animation: минификатор объединяет его с animation-timeline. */
+      animation-name: logo-drift;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: scroll(root block);
     }
   }
