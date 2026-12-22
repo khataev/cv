@@ -53,8 +53,8 @@ export const cv: Resume = {
       en: 'I’ve spent over nine years building web applications with **Ruby on Rails** and **React**. I’ve worked on banking products and a clinical trial platform. At Clario, I led a team of four engineers.',
     },
     {
-      ru: 'Так же занимаюсь собственными [проектами](#projects) и экспериментирую с агентной разработкой. Помимо Ruby, рассматриваю проекты на TypeScript, Python и Go.',
-      en: 'I also work on my own [projects](#projects) and experimenting with AI coding agents. Alongside Ruby, I’m open to projects in TypeScript, Python and Go.',
+      ru: 'Также занимаюсь собственными [проектами](#projects) и экспериментирую с агентной разработкой. Помимо Ruby, рассматриваю проекты на TypeScript, Python и Go.',
+      en: 'I also work on my own [projects](#projects) and experiment with AI coding agents. Alongside Ruby, I’m open to projects in TypeScript, Python and Go.',
     },
   ],
   skills: ['Ruby on Rails', 'TypeScript', 'React', 'PostgreSQL', 'MySQL', 'Sidekiq', 'RabbitMQ', 'Docker', 'AWS', 'GitLab CI/CD', 'Python'],
@@ -101,11 +101,11 @@ export const cv: Resume = {
               en: 'Implemented business logic with Trailblazer, upgraded libraries across large parts of the codebase, rewrote the frontend in React to replace Backbone, and migrated a legacy API branch from Grape to Rails API',
             },
             {
-              ru: 'Ускорил множество эндпоинтов за счет точечного профилирования (rack mini profiler flamegaphs + speedscope)',
+              ru: 'Ускорил множество эндпоинтов за счет точечного профилирования с помощью rack mini profiler, flame gaphs и Speedscope',
               en: 'Improved response times across numerous endpoints by profiling them with rack-mini-profiler and analyzing flame graphs in Speedscope',
             },
             {
-              ru: 'Реализовывал более масштабные оптимизации: за счет переосмысления структуры данных, их частичной денормализации и вынесения сложных расчетов в фоновые задачи удалось добиться моментального отклика страниц и дашбордов со сводными показателями, которые раньше расчитывали их на лету',
+              ru: 'Реализовывал более масштабные оптимизации: за счет переосмысления структуры данных, их частичной денормализации и вынесения сложных расчетов в фоновые задачи удалось добиться моментального отклика страниц и дашбордов со сводными показателями, которые раньше рассчитывали их на лету',
               en: 'Redesigned and selectively denormalized the data model and moved complex calculations to background jobs. Pages and dashboards that previously computed summary metrics on the fly now responded instantly',
             },
             {
@@ -149,8 +149,8 @@ export const cv: Resume = {
             en: 'Developed reports, metrics and dashboards for Grafana',
           },
           {
-            ru: 'Переводил монолитное приложение на микросервисную архитектуру с успешным пилотным проектом',
-            en: 'Ran a successful pilot as part of a migration from a monolith to microservices',
+            ru: 'Переводил монолитное приложение на микросервисную архитектуру с успешным пилотным проектом для банка из топ-30',
+            en: 'Worked on migrating a monolithic application to microservices, including a successful pilot for one of top-30 banks',
           },
           {
             ru: 'Разрабатывал корпоративные Ruby gem-ы',
@@ -189,16 +189,16 @@ export const cv: Resume = {
         title: { ru: 'Разработчик банковского ПО', en: 'Banking Software Developer' },
         skills: ['C#', 'WPF', 'XAML', 'Oracle', 'SQL', 'PL/SQL', 'CruiseControl.NET'],
         highlights: [
-          { ru: 'Разрабатывал отчеты отчеты на базе SQL и Crystal Reports', en: 'Developed reports using SQL and Crystal reports'},
+          { ru: 'Разрабатывал отчеты на базе SQL и Crystal Reports', en: 'Developed reports using SQL and Crystal reports'},
           {
             ru: 'Создавал хранимые процедуры для массовой обработки и выгрузки данных: автоматическая проверка клиентской базы по спискам нежелательных клиентов и экстремистов, выгрузки в ФНС',
-            en: 'Developed stored procedures for bulk data processing and exports, including automated screening against lists of extremists and data exports to the Federal Tax Service',
+            en: 'Developed stored procedures for bulk data processing and exports, including automated screening of customer base against lists of extremists and data exports to the Federal Tax Service',
           },
           { ru: 'Разрабатывал десктопное приложение на C# и WPF', en: 'Developed a desktop application using C# and WPF' },
           { ru: 'Настроил и поддерживал CI (CruiseControl.NET)', en: 'Set up and maintained CI (CruiseControl.NET)' },
           {
             ru: 'Начинал с IT-поддержки в отделении Пенсионного фонда во время учёбы в университете',
-            en: 'Started my career in IT support at the Astrakhan Pension Fund office while studying at university',
+            en: 'Started my career in IT support at the Pension Fund office while studying at university',
           },
         ],
       }],
@@ -228,7 +228,7 @@ export const cv: Resume = {
       url: 'https://github.com/khataev/yandex-speedtest-python',
       description: {
         ru: 'Консольная утилита для измерения скорости интернета на базе API Интернетометра от Яндекса',
-        en: 'Cli utility for measuring internet connection speed on top of API of Yandex Internetometer'
+        en: 'A command-line tool that measures internet connection speed using the Yandex Internetometer API'
       },
       stack: 'Python'
     }
