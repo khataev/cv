@@ -183,7 +183,7 @@ export const cv: Resume = {
       }],
     },
     {
-      company: { ru: 'Программные Системы и Технологии', en: 'Programm Systems & Technologies' },
+      company: { ru: 'Программные Системы и Технологии', en: 'Software Systems & Technologies' },
       period: ['2004', '2016'],
       roles: [{
         title: { ru: 'Разработчик банковского ПО', en: 'Banking Software Developer' },
