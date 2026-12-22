@@ -4,6 +4,11 @@ import { cv, type Locale, type Period } from '../resume';
 import SkillTags from '../components/SkillTags.astro';
 import { logos, logoSrc } from '../logos';
 import portrait from '../portrait.webp';
+import Email from '../icons/email.svg';
+// Simple Icons v11.15.0 (CC0)
+import GitHub from '../icons/github.svg';
+import LinkedIn from '../icons/linkedin.svg';
+import Telegram from '../icons/telegram.svg';
 import '../style.css';
 
 export function getStaticPaths() {
@@ -19,6 +24,12 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const paths = { en: base, ru: `${base}ru/` };
 const locales = ['en', 'ru'] as const;
 const title = `${cv.name[lang]} — ${cv.role}`;
+const contacts = [
+  { Icon: Email, label: cv.email, href: `mailto:${cv.email}`, address: cv.email },
+  ...Object.entries({ GitHub, LinkedIn, Telegram }).map(([label, Icon]) => ({
+    Icon, label, href: cv.links[label], address: cv.links[label],
+  })),
+];
 const marks = [...new Set(Object.keys(logos).map(logoSrc))];
 const columns = 8;
 const rows = 7;
@@ -61,14 +72,21 @@ const inline = (text: Record<Locale, string>) => marked.parseInline(text[lang], 
           <div>
             <h1>{cv.name[lang]}</h1>
             <p class="subtitle">{cv.role}</p>
-            <span class="location"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>{cv.location[lang]}</span>
+            <span class="location">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              {cv.location[lang]}
+            </span>
+            <address>
+              {contacts.map(({ Icon, label, href, address }) => (
+                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+                  <Icon width="16" height="16" aria-hidden="true" />
+                  <span>{address}</span>
+                </a>
+              ))}
+            </address>
           </div>
           <img src={portrait.src} alt="" width="202" height="202" />
         </div>
-        <address>
-          <a href={`mailto:${cv.email}`}>{cv.email}</a>
-          {Object.entries(cv.links).map(([label, url]) => <a href={url}><span>{label}</span></a>)}
-        </address>
       </header>
       <section>
         <h2>{labels.about}</h2>
