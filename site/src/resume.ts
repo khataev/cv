@@ -53,8 +53,8 @@ export const cv: Resume = {
       en: 'I’ve spent over nine years building web applications with **Ruby on Rails** and **React**. I’ve worked on banking products and a clinical trial platform. At Clario, I led a team of four engineers.',
     },
     {
-      ru: 'Так же занимаюсь собственными проектами и экспериментирую с агентной разработкой. Помимо Ruby, рассматриваю проекты на TypeScript, Python и Go.',
-      en: 'I also work on my own projects and experimenting with AI coding agents. Alongside Ruby, I’m open to projects in TypeScript, Python and Go.',
+      ru: 'Так же занимаюсь собственными [проектами](#projects) и экспериментирую с агентной разработкой. Помимо Ruby, рассматриваю проекты на TypeScript, Python и Go.',
+      en: 'I also work on my own [projects](#projects) and experimenting with AI coding agents. Alongside Ruby, I’m open to projects in TypeScript, Python and Go.',
     },
   ],
   skills: ['Ruby on Rails', 'TypeScript', 'React', 'PostgreSQL', 'MySQL', 'Sidekiq', 'RabbitMQ', 'Docker', 'AWS', 'GitLab CI/CD', 'Python'],

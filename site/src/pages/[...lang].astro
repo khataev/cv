@@ -88,14 +88,14 @@ const inline = (text: Record<Locale, string>) => marked.parseInline(text[lang], 
           <img src={portrait.src} alt="" width="202" height="202" />
         </div>
       </header>
-      <section>
+      <section id="about">
         <h2>{labels.about}</h2>
         <div>
           {cv.about.map(text => <p set:html={inline(text)} />)}
           <SkillTags skills={cv.skills} lang={lang} />
         </div>
       </section>
-      <section>
+      <section id="experience">
         <h2>{labels.work}</h2>
         <div>{cv.work.map(job => {
           const company = typeof job.company === 'string' ? job.company : job.company[lang];
@@ -118,7 +118,7 @@ const inline = (text: Record<Locale, string>) => marked.parseInline(text[lang], 
           </article>;
         })}</div>
       </section>
-      <section>
+      <section id="projects">
         <h2>{labels.projects}</h2>
         <div class="projects">{cv.projects.map(project => (
           <article>
@@ -128,7 +128,7 @@ const inline = (text: Record<Locale, string>) => marked.parseInline(text[lang], 
           </article>
         ))}</div>
       </section>
-      <section>
+      <section id="education">
         <h2>{labels.education}</h2>
         <div>
           <div class="row">
@@ -138,7 +138,7 @@ const inline = (text: Record<Locale, string>) => marked.parseInline(text[lang], 
           <p>{cv.education.degree[lang]}</p>
         </div>
       </section>
-      <section>
+      <section id="courses">
         <h2>{labels.courses}</h2>
         <div>{cv.courses.map(course => (
           <article>
