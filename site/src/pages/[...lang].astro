@@ -24,10 +24,11 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const paths = { en: base, ru: `${base}ru/` };
 const locales = ['en', 'ru'] as const;
 const title = `${cv.name[lang]} — ${cv.role}`;
+const metrikaId = 115275916;
 const contacts = [
-  { Icon: Email, label: cv.email, href: `mailto:${cv.email}`, address: cv.email },
+  { Icon: Email, label: cv.email, href: `mailto:${cv.email}`, address: cv.email, goal: 'contact_email' },
   ...Object.entries({ GitHub, LinkedIn, Telegram }).map(([label, Icon]) => ({
-    Icon, label, href: cv.links[label], address: cv.links[label],
+    Icon, label, href: cv.links[label], address: cv.links[label], goal: `contact_${label.toLowerCase()}`,
   })),
 ];
 const marks = [...new Set(Object.keys(logos).map(logoSrc))];
@@ -51,8 +52,38 @@ const inline = (text: Record<Locale, string>) => marked.parseInline(text[lang], 
     <meta name="description" content={`${title}. ${cv.location[lang]}. ${cv.skills.join(', ')}.`} />
     <link rel="canonical" href={new URL(paths[lang], Astro.site)} />
     {locales.map(code => <link rel="alternate" hreflang={code} href={new URL(paths[code], Astro.site)} />)}
+    {import.meta.env.PROD && (
+      <script define:vars={{ metrikaId }}>
+        (function(m,e,t,r,i,k,a){
+          m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+          m[i].l=1*new Date();
+          for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) return; }
+          k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
+        })(window, document, 'script', `https://mc.yandex.ru/metrika/tag.js?id=${metrikaId}`, 'ym');
+
+        window.ym(metrikaId, 'init', {
+          ssr: true,
+          referrer: document.referrer,
+          url: location.href,
+          accurateTrackBounce: true,
+        });
+
+        function trackContact(event) {
+          if (event.type === 'auxclick' && event.button !== 1) return;
+          const goal = event.target instanceof Element
+            ? event.target.closest('a[data-metrika-goal]')?.dataset.metrikaGoal
+            : undefined;
+          if (goal) window.ym(metrikaId, 'reachGoal', goal);
+        }
+        document.addEventListener('click', trackContact);
+        document.addEventListener('auxclick', trackContact);
+      </script>
+    )}
   </head>
   <body>
+    {import.meta.env.PROD && (
+      <noscript><img src={`https://mc.yandex.ru/watch/${metrikaId}`} alt="" hidden /></noscript>
+    )}
     <div
       class="logo-pattern"
       aria-hidden="true"
@@ -77,8 +108,8 @@ const inline = (text: Record<Locale, string>) => marked.parseInline(text[lang], 
               {cv.location[lang]}
             </span>
             <address>
-              {contacts.map(({ Icon, label, href, address }) => (
-                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+              {contacts.map(({ Icon, label, href, address, goal }) => (
+                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} data-metrika-goal={goal}>
                   <Icon width="16" height="16" aria-hidden="true" />
                   <span>{address}</span>
                 </a>
