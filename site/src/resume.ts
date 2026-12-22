@@ -86,7 +86,7 @@ export const cv: Resume = {
               en: 'Adapted the mobile app to meet the security team’s requirements while using session-based authentication with the Rails API',
             },
             {
-              ru: 'Моей команде удалось выполнить поставленную задачу по созданию MVP, преодолев множество проблем и вызовов таких как: эффективная загрузка больших файлов в условиях ограниченных ресурсов мобильного устройства с возможностью продолжения после прерывания; соответствие требованиям отдела безопасности; сжатые сроки итп. Кульминацией стало создание функциональности для ведения больных с дерматологическим заболеванием, позволявшее отслеживать его прогресс.',
+              ru: 'Моей команде удалось выполнить поставленную задачу по созданию MVP, преодолев множество проблем и вызовов таких как: эффективная загрузка больших файлов в условиях ограниченных ресурсов мобильного устройства с возможностью продолжения после прерывания, соответствие требованиям безопасности, сжатые сроки итп. Кульминацией стало создание функциональности для ведения больных с дерматологическим заболеванием, позволявшее отслеживать его прогресс.',
               en: 'My team delivered the MVP on a tight schedule while meeting security requirements and enabling efficient, resumable uploads of large files on resource-constrained mobile devices. Our final milestone was a feature that let clinicians manage patient care and track the progression of a skin condition over time.',
             },
           ],
@@ -109,16 +109,12 @@ export const cv: Resume = {
               en: 'Redesigned and selectively denormalized the data model and moved complex calculations to background jobs. Pages and dashboards that previously computed summary metrics on the fly now responded instantly',
             },
             {
-              ru: 'Разработал React компонент для настройки расписания периодических задач на базе библиотек реализующих [RFC-5545](https://www.rfc-editor.org/rfc/rfc5545.html)',
-              en: 'Built a React component for scheduling recurring tasks using libraries that implement [RFC-5545](https://www.rfc-editor.org/rfc/rfc5545.html) recurrence rules',
-            },
-            {
               ru: 'Руководил рефакторингом модуля отчетности: переработал архитектуру сервиса получения данных, сократив время генерации отчётов на порядок. Вместе с командой переосмыслили UI для удобства пользователя',
               en: 'Led the refactoring of the reporting module, redesigning the data retrieval service to cut report generation time by a factor of ten. Worked with the team to make the reporting interface easier to use',
             },
             {
-              ru: 'Дежурства, подготовка релизов, деплои',
-              en: 'Participated in the on-call rotation, prepared releases and handled deployments',
+              ru: 'Разработал React компонент для настройки расписания периодических задач на базе библиотек реализующих [RFC-5545](https://www.rfc-editor.org/rfc/rfc5545.html)',
+              en: 'Built a React component for scheduling recurring tasks using libraries that implement [RFC-5545](https://www.rfc-editor.org/rfc/rfc5545.html) recurrence rules',
             },
             {
               ru: 'Руководил восстановлением данных после случайного удаления на продакшене',
