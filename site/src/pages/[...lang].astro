@@ -2,6 +2,7 @@
 import { marked } from 'marked';
 import { cv, type Locale, type Period } from '../resume';
 import SkillTags from '../components/SkillTags.astro';
+import { logos, logoSrc } from '../logos';
 import portrait from '../portrait.webp';
 import '../style.css';
 
@@ -18,6 +19,9 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const paths = { en: base, ru: `${base}ru/` };
 const locales = ['en', 'ru'] as const;
 const title = `${cv.name[lang]} — ${cv.role}`;
+const marks = [...new Set(Object.keys(logos).map(logoSrc))];
+const columns = 8;
+const rows = 7;
 const month = new Intl.DateTimeFormat(lang, { month: 'short', timeZone: 'UTC' });
 function formatPeriod(period: [string] | Period) {
   return period.map(date => date.length === 4 ? date :
@@ -38,6 +42,13 @@ const inline = (text: Record<Locale, string>) => marked.parseInline(text[lang], 
     {locales.map(code => <link rel="alternate" hreflang={code} href={new URL(paths[code], Astro.site)} />)}
   </head>
   <body>
+    <div
+      class="logo-pattern"
+      aria-hidden="true"
+      style={{ '--columns': columns, '--rows': rows }}
+    >
+      {Array.from({ length: columns * rows }, (_, i) => <img src={marks[i % marks.length]} alt="" />)}
+    </div>
     <main>
       <header>
         <div class="row">
