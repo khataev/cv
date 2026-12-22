@@ -292,8 +292,21 @@ p + .timeline { margin-top: 1.3rem; }
 /* Экранная версия: компактные интервалы в шапке, разделах и списках. */
 @media screen {
   main { margin: 1.25rem auto; }
-  .profile { margin-top: .5rem; }
-  address { margin: .5rem 0 1rem; }
+  /* Имя и должность сверху, город и контакты у нижнего края портрета. */
+  .profile {
+    margin-top: .5rem;
+    align-items: stretch;
+  }
+  .profile img { align-self: flex-end; }
+  .profile > div {
+    display: flex;
+    flex-direction: column;
+  }
+  .location {
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+  address { margin: .25rem 0 0; }
   section {
     font-size: 15px;
     padding: 1rem 0;
